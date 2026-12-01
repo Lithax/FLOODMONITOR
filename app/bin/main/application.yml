@@ -6,7 +6,12 @@ server:
 spring:
   application:
     name: flood-monitor-api
-  
+
+  grpc:
+    server:
+      address: ${GRPC_ADDRESS:0.0.0.0}
+      port: ${GRPC_PORT:9090}
+
   jackson:
     serialization:
       indent-output: true
@@ -19,10 +24,14 @@ spring:
 simulation:
   enabled: true
   interval: 10000
-
+  max-measurement-age-ms: 30000
   water-level-variance: 5.0
   rainfall-variance: 2.0
   battery-drain-rate: 0.1
+
+grpc:
+  streaming:
+    subscriber-queue-capacity: 64
 
 springdoc:
   api-docs:
@@ -36,4 +45,4 @@ logging:
   level:
     root: INFO
     org.springframework.web: WARN
-    com.yourpackage.floodmonitor: DEBUG 
+    tgm.mbaumgartner: DEBUG

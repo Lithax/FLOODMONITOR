@@ -11,6 +11,8 @@ plugins {
     kotlin("plugin.spring") version "2.4.20"
     id("org.springframework.boot") version "4.1.1"
     id("io.spring.dependency-management") version "1.1.7"
+    // generates the Java messages + gRPC stubs from src/main/proto during the normal build
+    id("com.google.protobuf") version "0.10.1"
 }
 
 repositories {
@@ -32,6 +34,27 @@ dependencies {
     
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+
+    // gRPC: the starter ships with Spring Boot 4.1 (server lifecycle, grpc-netty, reflection/health services).
+    // Versions are managed by the Spring Boot BOM (grpc-java 1.83.1, protobuf-java 4.35.1 for Boot 4.1.1).
+    implementation("org.springframework.boot:spring-boot-starter-grpc-server")
+    implementation("io.grpc:grpc-protobuf")
+    implementation("io.grpc:grpc-stub")
+    implementation("com.google.protobuf:protobuf-java-util") // Timestamps helper
+    // in-process server/channel + gRPC test support for the integration tests
+    testImplementation("org.springframework.boot:spring-boot-starter-grpc-server-test")
+}
+
+// Spring Boot 4.1's ProtobufPluginAction wires generateProtoTasks for the "grpc" plugin with @generated=omit
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:${dependencyManagement.importedProperties["protobuf-java.version"]}"
+    }
+    plugins {
+        create("grpc") {
+            artifact = "io.grpc:protoc-gen-grpc-java:${dependencyManagement.importedProperties["grpc-java.version"]}"
+        }
+    }
 }
 
 testing {

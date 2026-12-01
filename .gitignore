@@ -7,5 +7,14 @@ build
 # Ignore Kotlin plugin data
 .kotlin
 
+# IDE output
+app/bin/
+
+# Python environment and generated stubs
+client-python/.venv/
+client-python/generated/
+**/__pycache__/
+*.pyc
+
 *.patch
 apply-patches.sh

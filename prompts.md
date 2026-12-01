@@ -33,3 +33,11 @@ help me write the documentation of my simulation logic in readme.md, explaining 
 generate a clean README.md structure for this project with architecture explanation (controller, service, repo, model), start instructions and curl examples for json and xml
 
 beantworte die theoretischen fragestellungen aus punkt 12 mit seriösen quellenangaben (unterschied json/xml, get vs post vs put vs patch, swagger vs openapi, fehleranalyse im codesnippet)
+
+implement the grpc assignment (gk7.2) on top of my existing floodmonitor rest project, minimal edits to get all the points, no comments
+
+look through the repo and see how i code (formatting, style, patterns, dry) and match that
+
+once done start the app and test it with curl and stuff
+
+continue the unfinished grpc work in floodmonitor from the previous ai session
